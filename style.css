@@ -1,0 +1,63 @@
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+}
+
+.container {
+  text-align: center;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  padding: 30px 25px;
+  border-radius: 20px;
+  max-width: 90%;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  position: relative; /* Important for NO button movement inside */
+}
+
+h1 {
+  color: #fff;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #fff;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+.buttons button {
+  font-size: 1.2rem;
+  padding: 14px 30px;
+  margin: 10px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.buttons button:active {
+  transform: scale(0.95);
+}
+
+#yesBtn {
+  background: #ff2f68;
+  color: white;
+}
+
+#noBtn {
+  background: #555;
+  color: white;
+  position: absolute; 
+  z-index: 9999;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: top 0.3s ease, left 0.3s ease, transform 0.3s ease;
+}

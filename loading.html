@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loading Love 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 { font-size: 2rem; margin-bottom: 20px; }
+
+    .bar {
+      width: 280px;
+      height: 12px;
+      background: #333;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 20px auto;
+    }
+
+    .fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff4ecd, #4facfe);
+      transition: width 0.4s ease;
+    }
+
+    p {
+      opacity: 0.9;
+      margin-top: 15px;
+      font-size: 1.1rem;
+    }
+
+    #funVideo {
+      margin-top: 20px;
+      width: 320px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .heart {
+      position: absolute;
+      color: pink;
+      font-size: 24px;
+      animation: floatUp 4s linear forwards;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-100vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<h1>Life is loading… 💖</h1>
+
+<div class="bar">
+  <div class="fill" id="fill"></div>
+</div>
+
+<p id="status">Career: initializing…</p>
+
+<video id="funVideo" autoplay loop>
+  <source src="videos/husky-dance.mp4" type="video/mp4">
+</video>
+
+<script>
+  const fill = document.getElementById("fill");
+  const status = document.getElementById("status");
+  const video = document.getElementById("funVideo");
+
+  const steps = [
+    { w: 25, t: "Learning…" },
+    { w: 50, t: "Building…" },
+    { w: 75, t: "Preparing…" },
+    { w: 100, t: "Loading complete — together 💍" }
+  ];
+
+  let i = 0;
+  const interval = setInterval(() => {
+    fill.style.width = steps[i].w + "%";
+    status.textContent = "Career: " + steps[i].t;
+    i++;
+    if (i === steps.length) {
+      clearInterval(interval);
+
+      const funny = document.createElement("p");
+      funny.textContent = "";
+      funny.style.marginTop = "20px";
+      funny.style.fontSize = "1.2rem";
+      document.body.appendChild(funny);
+
+      video.style.display = "block";
+      video.play(); // plays with audio because user clicked YES
+
+      for (let j = 0; j < 20; j++) {
+        const heart = document.createElement("div");
+        heart.textContent = "💖";
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.bottom = "0";
+        heart.style.fontSize = 24 + Math.random() * 20 + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }
+    }
+  }, 900);
+</script>
+
+</body>
+</html>
